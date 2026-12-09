@@ -1,23 +1,30 @@
 Contents
 🟥 Variable Declaration (Single & Multiple)
+🟥 Constant Declaration
 🟥 Type casting (Implicit (Auto))
 🟥 Type casting (Explicit (Manual))
-🟥 Basic / Primitive Data Types
+🟥 Primitive Data Types
 🟥 Types Modifiers
 🟥 Fixed-Width Integer — <stdint.h>
 🟥 Derived Data Types
 🟥 User-Defined Data Types
 🟥 Void Data Types
-🟥 printf & scanf Formatting
+🟥 printf Formatting
+🟥 scanf Formatting
 🟥 Operators
 ---
 
 🟥 Variable Declaration (Single & Multiple)
 ---
-<Types> <var_name>;
-<Types> <var_name> = <value>;
-<Types> <var_name1>, <var_name2>, <var_name3>;
-<Types> <var_name1> = <value>, <var_name2> = <value>, <var_name3>
++ <Types> <name>;
++ <Types> <name> = <value>;
++ <Types> <name1>, <name2>, <name3>;
++ <Types> <name1> = <value>, <name2> = <value>, <name3>
+
+🟥 Constant Declaration
+---
++ const <Types> name = value;
++ <Types> const name = value;
 
 🟥 Type casting (Implicit (Auto))
 char -> short -> int -> unsigned int -> long -> unsigned long -> float -> double -> long double
@@ -26,89 +33,88 @@ char -> short -> int -> unsigned int -> long -> unsigned long -> float -> double
 🟥 Type casting (Explicit (Manual))
 ---
 
-
-🟥 Basic / Primitive Data Types
+🟥 Primitive Data Types
 C's built-in fundamental data types for storing a single value.
 ---
-char (Character) -> -128 s/d 127 (1 byte)
-int (Integer) -> -2.147.483.648 s/d 2.147.483.647 (4 byte)
-float (Floating-Point) -> 1.2 * 10^-38 s/d 3.4 * 10^38 (4 byte)
-double (Double Precision Floating-Point) -> 2.3 * 10^-308 s/d 1.7 * 10^308 (8 byte)
-bool (<stdbool.h>) Boolean -> true "1" or false "0" (1 byte) 
++ char (Character) -> -128 s/d 127 (1 byte)
++ int (Integer) -> -2,147,483,648 s/d 2,147,483,647 (4 byte)
++ float (Floating-Point) -> 1,2 * 10^-38 s/d 3,4 * 10^38 (4 byte)
++ double (Double Precision Floating-Point) -> 2,3 * 10^-308 s/d 1,7 * 10^308 (8 byte)
++ bool (<stdbool.h>) Boolean -> true "1" or false "0" (1 byte) 
 
 🟥 Types Modifiers
 Basic data types with modified memory capacity or sign.
 ---
-unsigned char (Unsigned Character) -> 0 s/d 255	(1 byte)
-short / short int (Short Integer) -> -32.768 s/d 32.767 (2 byte)
-unsigned short (Unsigned Short Integer) -> 0 s/d 65.535	(2 byte)
-unsigned int (Unsigned Integer) -> 0 s/d 4.294.967.295 (4 byte)
-long / long int (Long Integer) -> -2,14 miliar s/d 2,14 miliar (32-bit) / -9.22 * 10^18 s/d $9.22 * 10^18 (64-bit)	(4 or 8 byte)
-unsigned long (Unsigned Long Integer) -> 0 s/d 4,29 miliar (32-bit) / 0 s/d $1.84 * 10^19 (64-bit) | (4 or 8 byte)
-long long (Long Long Integer) -> -9.22 * 10^18 s/d 9.22 * 10^18 (8 byte)
-unsigned long long (Unsigned Long Long Integer) -> 0 s/d 1.84 * 10^19 (8 byte)
-long double (Extended Precision Floating-Point) -> Presisi ekstra tinggi (19+ digit) | (10, 12, or 16 byte)
++ unsigned char (Unsigned Character) -> 0 s/d 255 (1 byte)
++ short / short int (Short Integer) -> -32,768 s/d 32,767 (2 byte)
++ unsigned short (Unsigned Short Integer) -> 0 s/d 65,535 (2 byte)
++ unsigned int (Unsigned Integer) -> 0 s/d 4,294,967,295 (4 byte)
++ long / long int (Long Integer) -> -2,14 billion s/d 2,14 billion (32-bit) / -9,22 * 10^18 s/d $9,22 * 10^18 + (64-bit) | (4 or 8 byte)
++ unsigned long (Unsigned Long Integer) -> 0 s/d 4,29 billion (32-bit) / 0 s/d 1,84 * 10^19 (64-bit) | (4 or 8 + byte)
++ long long (Long Long Integer) -> -9,22 * 10^18 s/d 9,22 * 10^18 (8 byte)
++ unsigned long long (Unsigned Long Long Integer) -> 0 s/d 1,84 * 10^19 (8 byte)
++ long double (Extended Precision Floating-Point) -> Extra-high precision (19+ digit) | (10, 12, or 16 byte)
 
 🟥 Fixed-Width Integer — <stdint.h>
 C99+ standard data types that guarantee a consistent bit/byte size across all processor types (both 32-bit and 64-bit).
 ---
-int8_t (8-bit Signed Integer) -> -128 s/d 127 (1 byte)
-uint8_t (8-bit Unsigned Integer) -> 0 s/d 255 (1 byte)
-int16_t (16-bit Signed Integer) -> -32.768 s/d 32.767 (2 byte)
-uint16_t (16-bit Unsigned Integer) -> 0 s/d 65.535 (2 byte)
-int32_t (32-bit Signed Integer) -> -2.147.483.648 s/d 2.147.483.647	(4 byte)
-uint32_t (32-bit Unsigned Integer) -> 0 s/d 4.294.967.295 (4 byte)
-int64_t (64-bit Signed Integer) -> -9.22 * 10^18 s/d 9.22 * 10^18 (8 byte)
-uint64_t (64-bit Unsigned Integer) -> 0 s/d 1.84 * 10^19 (8 byte)
++ int8_t (8-bit Signed Integer) -> -128 s/d 127 (1 byte)
++ uint8_t (8-bit Unsigned Integer) -> 0 s/d 255 (1 byte)
++ int16_t (16-bit Signed Integer) -> -32,768 s/d 32,767 (2 byte)
++ uint16_t (16-bit Unsigned Integer) -> 0 s/d 65,535 (2 byte)
++ int32_t (32-bit Signed Integer) -> -2,147,483,648 s/d 2,147,483,647 (4 byte)
++ uint32_t (32-bit Unsigned Integer) -> 0 s/d 4,294,967,295 (4 byte)
++ int64_t (64-bit Signed Integer) -> -9,22 * 10^18 s/d 9,22 * 10^18 (8 byte)
++ uint64_t (64-bit Unsigned Integer) -> 0 s/d 1,84 * 10^19 (8 byte)
 
 🟥 Derived Data Types
 A data type formed from a combination of, or a reference to, basic data types.
 ---
-Array -> Menyimpan N elemen bertipe sama secara berurutan ->
-Pointer -> Menyimpan alamat memori dari 0x0 hingga batas RAM sistem ->
-Function -> Mengembalikan nilai sesuai rentang tipe kembaliannya ->
++ Array -> Storing N elements of the same type sequentially -> N * sizeof(Types)
++ Pointer -> Stores memory addresses from 0x0 up to the limit of the system RAM -> 4 byte (32-bit) / 8 byte (64-bit)
++ Function -> Returns a value within the range of its return type -> Referring to the code address
 
 🟥 User-Defined Data Types
 Data types defined by the programmer to build custom data structures.
 ---
-struct (Structure) ->
-union (Union) ->
-enum (Enumeration) ->
-typedef (Type Alias) ->
++ struct (Structure) -> Storing multiple values ​​of different types simultaneously
++ union (Union) -> Storing one member value at a time
++ enum (Enumeration) -> A named collection of integer constants
++ typedef (Type Alias) -> Following the value range of the cast data type
 
 🟥 Void Data Types
 A special data type that represents the absence of a value and of a specific type.
 ---
-void (Void / Empty Type) -> Tidak menyimpan nilai (untuk fungsi kosong atau pointer umum void *)
++ void (Void / Empty Type) -> Does not store a value (for void functions or generic void * pointers)
 
 🟥 printf Formatting
 ---
 Integer (indent, base, sign) 🟧
-int x = -42
-unsigned int y = 42
-%08b  -> Base 2 (Binary) -> 00101010
-%#o  -> Base 8 (Octal) -> 0052
-%d  -> Base 10 (Decimal) -> -42
-%u  -> Base 10 (Unsigned Decimal) -> 42
-%#x  -> Base 16 (Hexadecimal) -> 0x2a
+> int x = -42
+> unsigned int y = 42
++ %08b  -> Base 2 (Binary) -> 00101010
++ %#o   -> Base 8 (Octal) -> 0052
++ %d    -> Base 10 (Decimal) -> -42
++ %u    -> Base 10 (Unsigned Decimal) -> 42
++ %#x   -> Base 16 (Hexadecimal) -> 0x2a
 
 Float (indent, precision, scientific notation) 🟧
 Value: 123.456
-%e    -> Scientific notation -> 1.234560e+02
-%f    -> Decimal point, no exponent -> 123.456000
-%.2f  -> Default width, precision 2 -> 123.46
-%8.2f -> Width 8, precision 2 -> ␣␣123.46
-%g    -> Exponent as needed, necessary digits only -> 123.456
++ %e    -> Scientific notation -> 1.234560e+02
++ %f    -> Decimal point, no exponent -> 123.456000
++ %.2f  -> Default width, precision 2 -> 123.46
++ %8.2f -> Width 8, precision 2 -> ␣␣123.46
++ %g    -> Exponent as needed, necessary digits only -> 123.456
 
 Character (quoted, Unicode) 🟧
 Value: 65 (Unicode letter A)
-%c  -> Character -> A
-%q  -> Quoted character -> 'A'
-%U  -> Unicode -> U+0041
-%#U -> Unicode with character -> U+0041 'A'
++ %c  -> Character -> A
++ %q  -> Quoted character -> 'A'
++ %U  -> Unicode -> U+0041
++ %#U -> Unicode with character -> U+0041 'A'
 
 Pointer (hex) 🟧
-%p -> pointer -> 0xc0000140a0
++ %p -> pointer -> 0xc0000140a0
 
 🟥 Operators
 ---
