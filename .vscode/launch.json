@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/mocha/Documents/1337/C_Fundamentals/01-operators",
-      "program": "c:/Users/mocha/Documents/1337/C_Fundamentals/01-operators/build/Debug/outDebug",
+      "cwd": "c:/Users/mocha/Code/C_Fundamentals/11-string/01-strcpy",
+      "program": "c:/Users/mocha/Code/C_Fundamentals/11-string/01-strcpy/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
