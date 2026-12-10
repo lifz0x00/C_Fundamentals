@@ -89,29 +89,34 @@ A special data type that represents the absence of a value and of a specific typ
 
 🟥 printf Formatting
 ---
-Integer (indent, base, sign) 🟧
-> int x = -42
-> unsigned int y = 42
-+ %08b  -> Base 2 (Binary) -> 00101010
-+ %#o   -> Base 8 (Octal) -> 0052
-+ %d    -> Base 10 (Decimal) -> -42
-+ %u    -> Base 10 (Unsigned Decimal) -> 42
+Integer (Signed) 🟧
+Value: -42
++ %08b  -> Base 2 (Binary)       -> 00101010
++ %#o   -> Base 8 (Octal)        -> 0052
++ %d    -> Base 10 (Decimal)     -> -42
 + %#x   -> Base 16 (Hexadecimal) -> 0x2a
 
-Float (indent, precision, scientific notation) 🟧
+Integer (Unsigned) 🟧
+Value: 25
++ %b -> Base 2 (Unsigned Binary)        -> 11001
++ %o -> Base 8 (Unsigned Octal)         -> 31
++ %u -> Base 10 (Unsigned Decimal)      -> 25
++ %x -> Base 16 (Unsigned Hexadecimal)  -> 19
+
+Float 🟧
 Value: 123.456
-+ %e    -> Scientific notation -> 1.234560e+02
-+ %f    -> Decimal point, no exponent -> 123.456000
-+ %.2f  -> Default width, precision 2 -> 123.46
-+ %8.2f -> Width 8, precision 2 -> ␣␣123.46
++ %f    -> Fixed-point                               -> 123.456000
++ %e    -> Scientific notation                       -> 1.234560e+02
++ %.2f  -> Default width, precision 2                -> 123.46
++ %.0f  -> Rounding to a whole number                -> 123
++ %8.2f -> Width 8, precision 2                      -> ␣␣123.46
 + %g    -> Exponent as needed, necessary digits only -> 123.456
 
 Character (quoted, Unicode) 🟧
-Value: 65 (Unicode letter A)
+Value: A
+Value: 66
 + %c  -> Character -> A
-+ %q  -> Quoted character -> 'A'
-+ %U  -> Unicode -> U+0041
-+ %#U -> Unicode with character -> U+0041 'A'
++ %c  -> Character (Number) -> B
 
 Pointer (hex) 🟧
 + %p -> pointer -> 0xc0000140a0
@@ -120,22 +125,22 @@ Pointer (hex) 🟧
 ---
 Arithmetic 🟧
 Symbol // Description // Example
-+ // Addition / string concatenation // 5 + 2 = [7]
-- // Subtraction // 5 - 2 = [3]
-* // Multiplication // 5 * 2 = [10]
-/ // Division // 5 / 2 = [2]
-% // Modulus (remainder) // 5 % 2 = [1]
-++ // Increment by 1 (postfix only)	// x++
--- // Decrement by 1 (postfix only)	// x--
++  // Addition / string concatenation   // 5 + 2 = [7]
+-  // Subtraction                       // 5 - 2 = [3]
+*  // Multiplication                    // 5 * 2 = [10]
+/  // Division                          // 5 / 2 = [2]
+%  // Modulus (remainder)               // 5 % 2 = [1]
+++ // Increment by 1 (postfix only)	    // x++
+-- // Decrement by 1 (postfix only)	    // x--
 
 Comparison 🟧
 Symbol -- Description -- Example
-== 	-- Equal to -- x == y
-!= 	-- Not equal to -- x != y
-> 	-- Greater than -- x > y
-< 	-- Less than -- x < y
+== 	-- Equal to                 -- x == y
+!= 	-- Not equal to             -- x != y
+> 	-- Greater than             -- x > y
+< 	-- Less than                -- x < y
 >= 	-- Greater than or equal to -- x >= y
-<= 	-- Less than or equal to -- x <= y
+<= 	-- Less than or equal to    -- x <= y
 
 Logical 🟧
 Symbol -- Description -- Example
@@ -145,19 +150,26 @@ Symbol -- Description -- Example
 
 Assignment 🟧
 Symbol -- Description -- Example
-= -- Assign value to an existing variable -- x = 10
-+=, -=, *=, /=, %= -- Compound arithmetic assignment -- x += 5 (x = x + 5)
+=                       -- Assign value to an existing variable -- x = 10
++=, -=, *=, /=, %=      -- Compound arithmetic assignment       -- x += 5 (x = x + 5)
+&=, |=, ^=, <<=, >>=    -- Compound bitwise assignment          -- x ^= 3 (0011) -> (x = x ^ 3)
 
 Bitwise 🟧
 Symbol -- Description -- Example
-&, |, ^	-- Bitwise AND, OR, and XOR	a & b
-&^ -- Bit clear (AND NOT) -- x &^ y
-<< -- Left shift -- x << 1 
->> -- Right shift bits -- x >> 1
+&  -- Bitwise AND               -- x & y 
+|  -- Bitwise OR                -- x | y
+^  -- Bitwise XOR               -- x ^ y
+~  -- Bitwise NOT (Complement)  -- ~x
+<< -- Left shift                -- x << 1 
+>> -- Right shift bits          -- x >> 1
 
-Misc & Pointer Operators 🟧
+Special Operators 🟧
 Symbol -- Name -- Description -- Example
-sizeof() -- Sizeof -- Mengembalikan ukuran memori tipe data/variabel dalam byte	sizeof(int) -- (hasil: 4)
-: -- Ternary -- Percabangan singkat (kondisi ? jika_benar : jika_salah)	-- (a > b) ? a : b (hasil: 10)
-& -- Address-of	-- Mengambil alamat memori dari sebuah variabel	-- &a
-* -- Dereference -- Mengakses nilai yang ditunjuk oleh sebuah pointer -- *ptr
+sizeof() -- Sizeof                 -- Returns the memory size of a variable and its data type in bytes (of type size_t).
+&        -- Address-of	           -- Getting the memory address of a variable
+*        -- Dereference            -- Accessing the value pointed to by a pointer
+.        -- Member Access          -- Accessing members of struct and union variables directly. 
+->       -- Pointer Member Access  -- Accessing members of a struct or union via a pointer.
+(Types)  -- Type Cast              -- Explicitly converting the data type of a value or expression to another data type.
+,        -- Comma                  -- Evaluate several expressions from left to right, then return the value of the rightmost expression.
+?:       -- Ternary                -- Evaluating a condition in a single line as a replacement for a simple if-else.
