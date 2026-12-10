@@ -1,7 +1,7 @@
 #include <stdio.h>
 
 int main(){
-    // Using printf()
+    // Using printf("format", ...)
     printf("Using printf()\n");
     printf("+ Hello, %s\n", "Mochammad Alif Kurniawan");
     printf("+ Age: %d\n", 26);

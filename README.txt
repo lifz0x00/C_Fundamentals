@@ -16,15 +16,15 @@ Contents
 
 🟥 Variable Declaration (Single & Multiple)
 ---
-+ <Types> <name>;
-+ <Types> <name> = <value>;
-+ <Types> <name1>, <name2>, <name3>;
-+ <Types> <name1> = <value>, <name2> = <value>, <name3>
++ <Types> <var>;
++ <Types> <var> = <value>;
++ <Types> <var1>, <var2>, <var3>;
++ <Types> <var1> = <value>, <var2> = <value>, <var3>
 
 🟥 Constant Declaration
 ---
-+ const <Types> name = value;
-+ <Types> const name = value;
++ const <Types> var = value;
++ <Types> const var = value;
 
 🟥 Type casting (Implicit (Auto))
 char -> short -> int -> unsigned int -> long -> unsigned long -> float -> double -> long double
