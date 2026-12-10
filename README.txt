@@ -1,4 +1,4 @@
-Contents
+Contents [New]
 🟥 Variable Declaration (Single & Multiple)
 🟥 Constant Declaration
 🟥 Type casting (Implicit (Auto))
